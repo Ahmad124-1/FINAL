@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { forwardRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -16,17 +15,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      <motion.button
+      <button
         ref={ref}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ duration: 0.25 }}
         className={cn('inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium transition-all duration-200', variants[variant], className)}
-        {...(props as any)}
+        {...props}
       >
         {children}
         {variant !== 'ghost' && <ArrowRight className="h-4 w-4" />}
-      </motion.button>
+      </button>
     )
   },
 )
